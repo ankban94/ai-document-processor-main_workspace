@@ -1,0 +1,21 @@
+{
+  "invoice_number": {
+    "value": "5722624-0",
+    "confidence": 94
+  },
+  "invoice_date": {
+    "value": "2025-08-21",
+    "confidence": 94
+  },
+  "due_date": {
+    "value": null,
+    "confidence": 0
+  },
+  "amount": {
+    "value": "273.66",
+    "confidence": 94
+  },
+  "llm_summary": {
+    "value": "[Abnormal] - missing: due_date"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "invoice_number": {
+    "value": "2508-742579",
+    "confidence": 96
+  },
+  "invoice_date": {
+    "value": "2025-08-27",
+    "confidence": 82
+  },
+  "due_date": {
+    "value": "2025-09-30",
+    "confidence": 54
+  },
+  "amount": {
+    "value": "1144.87",
+    "confidence": 52
+  },
+  "llm_summary": {
+    "value": "[Normal]"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "invoice_number": {
+    "value": "6-594-09357",
+    "confidence": 95
+  },
+  "invoice_date": {
+    "value": "2019-06-25",
+    "confidence": 92
+  },
+  "due_date": {
+    "value": null,
+    "confidence": 0
+  },
+  "amount": {
+    "value": "27.35",
+    "confidence": 66
+  }
+}

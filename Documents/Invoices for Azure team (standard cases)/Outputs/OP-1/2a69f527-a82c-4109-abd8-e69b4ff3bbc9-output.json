@@ -1,0 +1,18 @@
+{
+  "invoice_number": {
+    "value": "INV-04350",
+    "confidence": 94
+  },
+  "invoice_date": {
+    "value": "2025-08-22",
+    "confidence": 94
+  },
+  "due_date": {
+    "value": "2025-08-22",
+    "confidence": 94
+  },
+  "amount": {
+    "value": "1596.50",
+    "confidence": 94
+  }
+}

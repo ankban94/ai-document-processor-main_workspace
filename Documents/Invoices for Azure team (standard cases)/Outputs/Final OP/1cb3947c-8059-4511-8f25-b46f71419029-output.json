@@ -1,0 +1,21 @@
+{
+  "invoice_number": {
+    "value": "Admin Hickey",
+    "confidence": 93
+  },
+  "invoice_date": {
+    "value": "2025-04-15",
+    "confidence": 98
+  },
+  "due_date": {
+    "value": null,
+    "confidence": 0
+  },
+  "amount": {
+    "value": "8694.67",
+    "confidence": 50
+  },
+  "llm_summary": {
+    "value": "[Abnormal] - missing: due_date"
+  }
+}

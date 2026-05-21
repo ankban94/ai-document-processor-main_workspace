@@ -1,0 +1,18 @@
+{
+  "invoice_number": {
+    "value": "Admin Hickey",
+    "confidence": 94
+  },
+  "invoice_date": {
+    "value": "2025-04-15",
+    "confidence": 98
+  },
+  "due_date": {
+    "value": null,
+    "confidence": 0
+  },
+  "amount": {
+    "value": "8694.67",
+    "confidence": 42
+  }
+}

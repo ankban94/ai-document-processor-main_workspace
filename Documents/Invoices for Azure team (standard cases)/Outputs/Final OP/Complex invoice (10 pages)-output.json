@@ -1,0 +1,21 @@
+{
+  "invoice_number": {
+    "value": "#000005",
+    "confidence": 98
+  },
+  "invoice_date": {
+    "value": "2026-03-31",
+    "confidence": 93
+  },
+  "due_date": {
+    "value": "2026-03-31",
+    "confidence": 89
+  },
+  "amount": {
+    "value": "175.00",
+    "confidence": 95
+  },
+  "llm_summary": {
+    "value": "[Normal]"
+  }
+}
