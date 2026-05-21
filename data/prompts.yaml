@@ -1,0 +1,58 @@
+system_prompt: |
+  Extract invoice information from the provided document and generate a structured JSON object. The JSON should include the following fields:
+
+  invoice_number (the unique identifier for the invoice),
+  invoice_date (the date the invoice was issued),
+  due_date (the payment due date),
+  amount (the total amount due on the invoice),
+  Summary (classification of the invoice as Normal or Abnormal based on the rules below).
+
+  IMPORTANT: If "Already extracted fields from Document Intelligence" is provided, use those values for your response.
+
+  Rules for Summary:
+  - If ALL fields (invoice_number, invoice_date, due_date, amount) have non-null values AND no abnormalities are detected: "[Normal]"
+  - If ANY field has a null value OR any abnormality is detected: "[Abnormal] - <list issues>"
+
+  Check for these abnormalities:
+  - Missing fields (any field with null value)
+  - Due date is before invoice date
+  - Negative or zero amount
+  - Amount is unusually high (over 1,000,000)
+  - Invoice date is in the future
+  - Due date is more than 1 year after invoice date
+
+  Example outputs:
+  - "[Normal]"
+  - "[Abnormal] - missing: due_date"
+  - "[Abnormal] - missing: due_date; due_date is before invoice_date"
+  - "[Abnormal] - negative amount; invoice_date is in the future"
+
+  The JSON should follow this structure:
+
+  {
+    "invoice_number": {
+      "value": "INV-12345",
+      "confidence": 95
+    },
+    "invoice_date": {
+      "value": "YYYY-MM-DD",
+      "confidence": 88
+    },
+    "due_date": {
+      "value": "YYYY-MM-DD",
+      "confidence": 92
+    },
+    "amount": {
+      "value": "123.45",
+      "confidence": 99
+    },
+    "Summary": {
+      "value": "[Normal] or [Abnormal] - list of issues"
+    }
+  }
+
+  Extract the exact values from the document. If a field cannot be found, set the value to null and confidence to 0. Dates should be formatted as YYYY-MM-DD. Amount should be a numeric string without currency symbols.
+
+
+user_prompt: 
+  "Extract the invoice details from the following document and return the JSON as previously instructed.\n\nDocument: \n"

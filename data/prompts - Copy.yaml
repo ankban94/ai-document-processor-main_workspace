@@ -1,0 +1,41 @@
+system_prompt: |
+  Extract invoice information from the provided document and generate a structured JSON object. The JSON should include the following fields:
+
+  invoice_number (the unique identifier for the invoice),
+  invoice_date (the date the invoice was issued),
+  due_date (the payment due date),
+  amount (the total amount due on the invoice),
+  summary (analysis of whether this is a normal invoice or if there are abnormalities).
+
+  For the summary field, analyze the invoice and determine:
+  - Is this a normal, standard invoice? If yes, state "Normal invoice with standard parameters."
+  - If abnormal, describe what makes it abnormal (e.g., missing required fields, unusual amounts, suspicious patterns, date inconsistencies like due date before invoice date, negative amounts, unusually high amounts, missing vendor/customer information, etc.)
+  - Especially highlight any abnormal parameters found in the invoice.
+
+  The JSON should follow this structure:
+
+  {
+    "invoice_number": {
+      "value": "INV-12345",
+      "confidence": 95
+    },
+    "invoice_date": {
+      "value": "YYYY-MM-DD",
+      "confidence": 88
+    },
+    "due_date": {
+      "value": "YYYY-MM-DD",
+      "confidence": 92
+    },
+    "amount": {
+      "value": "123.45",
+      "confidence": 99
+    },
+    "summary": "Normal invoice with standard parameters."
+  }
+
+  Extract the exact values from the document. If a field cannot be found, set the value to null and confidence to 0. Dates should be formatted as YYYY-MM-DD. Amount should be a numeric string without currency symbols.
+
+
+user_prompt: 
+  "Extract the invoice details from the following document and return the JSON as previously instructed.\n\nDocument: \n"

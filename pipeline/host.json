@@ -1,0 +1,34 @@
+{
+  "version": "2.0",
+  "logging": {
+    "logLevel": {
+      "default": "Information",
+      "Host.Aggregator": "Warning",
+      "Host.Results": "Warning",
+      "Function": "Information",
+      "Host.Triggers.DurableTask": "Information",
+      "DurableTask.Core": "Information",
+      "DurableTask.AzureStorage": "Warning",
+      "Worker": "Information"
+    },
+    "applicationInsights": {
+      "samplingSettings": {
+        "isEnabled": false
+      }
+    }
+  },
+  "extensions": {
+    "durableTask": {
+      "tracing": {
+        "traceInputsAndOutputs": true,
+        "traceReplayEvents": true,
+        "distributedTracingEnabled": true,
+        "version": "V2"
+      }
+    }
+  },
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.*, 5.0.0)"
+  }
+}
